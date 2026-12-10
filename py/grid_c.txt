@@ -1,0 +1,12 @@
+C_regen_s0_p1_r0 0 1 lin 2 0
+C_regen_s0_p0.5_r0 0 0.5 lin 2 0
+C_regen_s0.02_p1_r0 0.02 1 lin 2 0
+C_regen_s0.02_p0.5_r0 0.02 0.5 lin 2 0
+C_regen_s0_p1_r1 0 1 lin 2 1
+C_regen_s0_p0.5_r1 0 0.5 lin 2 1
+C_regen_s0.02_p1_r1 0.02 1 lin 2 1
+C_regen_s0.02_p0.5_r1 0.02 0.5 lin 2 1
+C_regen_s0_p1_r2 0 1 lin 2 2
+C_regen_s0_p0.5_r2 0 0.5 lin 2 2
+C_regen_s0.02_p1_r2 0.02 1 lin 2 2
+C_regen_s0.02_p0.5_r2 0.02 0.5 lin 2 2

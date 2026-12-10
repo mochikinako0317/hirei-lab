@@ -1,0 +1,7 @@
+results/*.pt
+__pycache__/
+*.log
+results/runs/*/kymo_*.npz
+results/runs/*/symbols_*.npy
+py/grid_a.txt
+py/grid_a.out

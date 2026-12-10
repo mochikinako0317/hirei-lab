@@ -1,0 +1,17 @@
+{
+ "name": "quad_clean",
+ "budget": "quad",
+ "a": 0.25,
+ "sigma": 0.0,
+ "p": 1.0,
+ "nmin": 12,
+ "nmax": 48,
+ "channels": 16,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 3000,
+ "lr": 0.002,
+ "seed": 0,
+ "device": "cpu",
+ "threads": 4
+}

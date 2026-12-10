@@ -1,0 +1,16 @@
+B_quad_s0_p1_r0 0 1 quad 0.25 0
+B_lin_s0_p1_r0 0 1 lin 2 0
+B_quad_s0_p0.5_r0 0 0.5 quad 0.25 0
+B_lin_s0_p0.5_r0 0 0.5 lin 2 0
+B_quad_s0.02_p1_r0 0.02 1 quad 0.25 0
+B_lin_s0.02_p1_r0 0.02 1 lin 2 0
+B_quad_s0.02_p0.5_r0 0.02 0.5 quad 0.25 0
+B_lin_s0.02_p0.5_r0 0.02 0.5 lin 2 0
+B_quad_s0_p1_r1 0 1 quad 0.25 1
+B_lin_s0_p1_r1 0 1 lin 2 1
+B_quad_s0_p0.5_r1 0 0.5 quad 0.25 1
+B_lin_s0_p0.5_r1 0 0.5 lin 2 1
+B_quad_s0.02_p1_r1 0.02 1 quad 0.25 1
+B_lin_s0.02_p1_r1 0.02 1 lin 2 1
+B_quad_s0.02_p0.5_r1 0.02 0.5 quad 0.25 1
+B_lin_s0.02_p0.5_r1 0.02 0.5 lin 2 1
