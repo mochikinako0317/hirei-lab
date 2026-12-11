@@ -127,6 +127,9 @@ So the trade-off is not a law of local rules; it is about what training finds.
    that scales and repairs from one that fits the widths of the sizes it saw;
    the hand-made rule even scores slightly lower there because of rounding
    (`py/budget_check.py`). With cuts, nothing rewards the general rule.
+   When large tissues are mixed in (grid K) the objective does prefer it
+   (hand-made 0.99 vs learned 0.71–0.96 on 96–192), yet training stops at a
+   compromise: the second obstacle is optimisation, not the objective.
 3. The scale-free signal solution is a **narrow basin**: any pressure toward
    repair leaves it at once, and nothing in the training range rewards staying.
 4. The rule that does both needs coordinated, multi-stage behaviour (a restart

@@ -149,3 +149,9 @@
   Without cuts (E4) signals are also good in range and are picked at the larger
   range; with cuts the signal rules lose on repair, the restart rule ties at best,
   and fixed lengths win.
+- The same check on grid K's wide range: on tissues 96–192 the hand-made rule
+  scores 0.998 (blank) / 0.994 (after a cut), while the trained K rules reach only
+  0.71–0.96 at n = 96–192. Here the objective *does* prefer the rule that does
+  both, and training still does not find it. Two separate obstacles:
+  (1) narrow range — the objective is indifferent (L, C);
+  (2) wide range — the objective prefers it, optimisation stops at a compromise (K).
