@@ -160,18 +160,29 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--regen", type=float, default=0.0)
+    ap.add_argument("--snap", type=int, default=0, help="also save a copy every SNAP iterations")
     args = ap.parse_args()
     cfgs = []
     for line in Path(args.grid).read_text().split("\n"):
         if line.strip() and not line.startswith("#"):
-            name, sg, p, kind, a, seed = line.split()
+            parts = line.split()
+            name, sg, p, kind, a, seed = parts[:6]
             cfgs.append({"name": name, "sigma": float(sg), "p": float(p), "kind": kind,
-                         "a": float(a), "seed": int(seed)})
+                         "a": float(a), "seed": int(seed),
+                         "init": parts[6] if len(parts) > 6 else None})
     K = len(cfgs)
     dev = torch.device(args.device)
     torch.manual_seed(sum(c["seed"] for c in cfgs) + K)
     random.seed(K)
     model = Ensemble(K, args.channels, args.hidden, [c["seed"] * 1000 + k for k, c in enumerate(cfgs)]).to(dev)
+    with torch.no_grad():
+        for k, c in enumerate(cfgs):
+            if c["init"]:
+                sd = torch.load(ROOT / "results" / "runs" / c["init"] / "model.pt", map_location="cpu")
+                model.w1[k] = sd["l1.weight"][:, :, 0].to(dev)
+                model.b1[k] = sd["l1.bias"].to(dev)
+                model.w2[k] = sd["l2.weight"][:, :, 0].to(dev)
+                model.b2[k] = sd["l2.bias"].to(dev)
     sig = torch.tensor([c["sigma"] for c in cfgs], device=dev)
     pu = torch.tensor([c["p"] for c in cfgs], device=dev)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
@@ -189,7 +200,7 @@ def main():
                    "p": c["p"], "seed": c["seed"], "nmin": args.nmin, "nmax": args.nmax,
                    "channels": args.channels, "hidden": args.hidden, "batch": args.batch,
                    "iters": args.iters, "lr": args.lr, "trainer": "ensemble", "grid": tag,
-                   "regen": args.regen}
+                   "regen": args.regen, "init": c["init"]}
             (d / "config.json").write_text(json.dumps(cfg, indent=1))
             torch.save(model.export(k), d / "model.pt")
 
@@ -210,6 +221,11 @@ def main():
             print(f"{it} {time.time()-t0:.0f}s acc " + " ".join(f"{x:.3f}" for x in a), file=logf, flush=True)
         if it % 500 == 0 or it == args.iters:
             save()
+        if args.snap and it % args.snap == 0:
+            for k, c in enumerate(cfgs):
+                d = ROOT / "results" / "runs" / c["name"] / "snaps"
+                d.mkdir(parents=True, exist_ok=True)
+                torch.save(model.export(k), d / f"it{it:05d}.pt")
     print("finished", file=logf, flush=True)
 
 

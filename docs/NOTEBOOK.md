@@ -1,0 +1,59 @@
+# Lab notebook
+
+## 2026-12-10 night
+
+- Single runs (CPU, 3,000 iterations, tissues 12–48 cells, time budget 2n):
+  - `lin_clean` (synchronous, no noise): exact flag up to n = 512 (10.7× the
+    largest training tissue); the 2/3 boundary stays right up to n = 1,024. Time
+    to pattern ≈ 1.5 n. Space-time picture: three straight fronts with speeds
+    ≈ 0.73, 0.37, 0.18 (ratio 4 : 2 : 1). The geometry puts boundaries at n/3
+    and 2n/3 for any n (docs/THEORY.md §2). Cut test: no repair.
+  - `lin_noisy` (asynchronous p = 0.5, state noise σ = 0.02): fits the training
+    range, fails beyond n ≈ 64, but *repairs* after cuts at n = 48.
+- Reference mechanisms (`py/baselines.py`): random-update signals give relative
+  error ∝ n^−1/2; noisy averaging gives error growing with n. Matches theory.
+- The machine was overloaded (my CPU grid + other sessions); moved training to
+  a GPU ensemble trainer (`py/ensemble.py`, all models of a grid in one process).
+
+## 2026-12-11
+
+- WSL crashed during the night under my load. New rule: one GPU job at a time,
+  ≤ 8 CPU threads, everything under `py/guard.sh` (kills my job if memory runs short).
+- Grid A (24 models: σ ∈ {0, .01, .02, .05} × p ∈ {1, .5} × 3 seeds) — checkpoint at
+  iteration 2,500 of 3,000 because of the crash.
+  - Synchronous: 8 of 9 trainable runs extrapolate (accuracy 0.98–0.99 at 8–21× the
+    training size), time exponent ≈ 1.1, no repair (≈ 0.42).
+  - Asynchronous, σ ≤ 0.02: 0 of 9 extrapolate (0.39–0.55), but repair at n = 48
+    (0.67–0.99).
+  - Asynchronous, σ = 0.05: 2 of 3 make straight fronts; one reaches 0.94 at 8–21×.
+- `A_s0.02_p0.5_r2` run for 40,000 steps: blue ≈ 17 cells and red ≈ 18 cells at
+  n = 96, 192, 384, unchanged over time. So the asynchronous rules use a fixed
+  length scale, not slow averaging. Within 12–48 cells this scale stretches with n,
+  then saturates.
+- Working hypothesis (mechanism selection): the learner picks what is most accurate
+  in the training range.
+  - Synchronous signals are exact, so they win.
+  - Asynchronous signals have error ∝ n^−1/2, large for small tissues, so a tuned
+    local length scale wins.
+  - Strong state noise spoils analog length scales, so signals win again.
+  Predictions: (a) training on larger tissues favours signals; (b) the share of
+  signal rules rises with σ under asynchrony. Grids E2/E3 and F test these.
+- Grid C (training with cuts, 12 models): every model repairs (0.97–0.999 at n = 48)
+  and none extrapolates (0.36–0.40 at 8–21×), even synchronous ones. Long runs show
+  fixed band widths (e.g. red ≈ 22, white ≈ 45 cells from the tail).
+- Per-band scaling exponent (slope of log width vs log n over n = 192–1,024):
+  signal rules ≈ 1.00 for all three bands; fixed-length rules ≈ 0 for the end bands.
+  So far no learned rule both scales and repairs.
+- Existence proof (`py/restart_ca.py`): a hand-made finite-state local rule (fast
+  signal + speed-1/2 and speed-1/5 signals from one initiator, fast signal reflects,
+  cells fix their band when the reflection passes; a cut makes the new edge cell
+  restart a round). Synchronous: accuracy 1.000 for n = 12–768 and after every
+  head/tail cut. Asynchronous p = 0.5: 0.92 → 0.986 as n grows, repair 0.88–0.975.
+  **The trade-off is not fundamental; it comes from what the learner finds.**
+- Candidate reason: time. This restart rule needs ≈ 2m steps to redraw m cells,
+  exactly the training budget; local fixed-length repair is much faster. Grid H
+  repeats cut training with budgets 4n and 6n. Grid G fine-tunes scale-free rules
+  with cuts, saving snapshots every 100 iterations to watch what is lost first.
+- Hand-made asynchronous signals score 0.906 on n = 12–48 versus 0.95–0.985 for the
+  learned fixed-length rules, supporting the "most accurate in the training range"
+  explanation.

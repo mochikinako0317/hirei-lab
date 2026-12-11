@@ -1,0 +1,9 @@
+H_regen_a4_s0.01_p1_r0 0.01 1 lin 4 0
+H_regen_a6_s0.01_p1_r0 0.01 1 lin 6 0
+H_regen_a4_s0.02_p0.5_r0 0.02 0.5 lin 4 0
+H_regen_a4_s0.01_p1_r1 0.01 1 lin 4 1
+H_regen_a6_s0.01_p1_r1 0.01 1 lin 6 1
+H_regen_a4_s0.02_p0.5_r1 0.02 0.5 lin 4 1
+H_regen_a4_s0.01_p1_r2 0.01 1 lin 4 2
+H_regen_a6_s0.01_p1_r2 0.01 1 lin 6 2
+H_regen_a4_s0.02_p0.5_r2 0.02 0.5 lin 4 2
