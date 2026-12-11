@@ -160,6 +160,7 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--regen", type=float, default=0.0)
+    ap.add_argument("--mix", default="", help="LO:HI:FRAC — that fraction of iterations uses tissues LO..HI")
     ap.add_argument("--snap", type=int, default=0, help="also save a copy every SNAP iterations")
     args = ap.parse_args()
     cfgs = []
@@ -200,12 +201,16 @@ def main():
                    "p": c["p"], "seed": c["seed"], "nmin": args.nmin, "nmax": args.nmax,
                    "channels": args.channels, "hidden": args.hidden, "batch": args.batch,
                    "iters": args.iters, "lr": args.lr, "trainer": "ensemble", "grid": tag,
-                   "regen": args.regen, "init": c["init"]}
+                   "regen": args.regen, "init": c["init"], "mix": args.mix}
             (d / "config.json").write_text(json.dumps(cfg, indent=1))
             torch.save(model.export(k), d / "model.pt")
 
     for it in range(1, args.iters + 1):
-        ns = torch.randint(args.nmin, args.nmax + 1, (args.batch,)).tolist()
+        if args.mix and random.random() < float(args.mix.split(":")[2]):
+            lo_, hi_ = (int(x) for x in args.mix.split(":")[:2])
+            ns = torch.randint(lo_, hi_ + 1, (max(4, args.batch // 2),)).tolist()
+        else:
+            ns = torch.randint(args.nmin, args.nmax + 1, (args.batch,)).tolist()
         loss, acc = run_batch(model, ns, cfgs, dev, sig, pu, args.regen)
         opt.zero_grad()
         loss.sum().backward()

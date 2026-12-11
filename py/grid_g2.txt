@@ -1,0 +1,6 @@
+G2_ft_A_s0_p1_r1 0.0 1 lin 2 0 A_s0_p1_r1
+G2_ft_A_s0.01_p1_r0 0.01 1 lin 2 0 A_s0.01_p1_r0
+G2_ft_A_s0.01_p1_r1 0.01 1 lin 2 0 A_s0.01_p1_r1
+G2_ft_A_s0.01_p1_r2 0.01 1 lin 2 0 A_s0.01_p1_r2
+G2_ft_A_s0.02_p1_r1 0.02 1 lin 2 0 A_s0.02_p1_r1
+G2_ft_A_s0.02_p1_r2 0.02 1 lin 2 0 A_s0.02_p1_r2

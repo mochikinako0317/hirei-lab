@@ -1,0 +1,6 @@
+K_mix_s0.01_p1_r20 0.01 1 lin 2 20
+K_mix_s0.01_p1_r21 0.01 1 lin 2 21
+K_mix_s0.01_p1_r22 0.01 1 lin 2 22
+K_mix_s0.01_p1_r23 0.01 1 lin 2 23
+K_mix_s0.01_p1_r24 0.01 1 lin 2 24
+K_mix_s0.01_p1_r25 0.01 1 lin 2 25
