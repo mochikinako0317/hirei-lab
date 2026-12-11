@@ -1,0 +1,15 @@
+{
+ "name": "I_imitate_big",
+ "budget": "lin",
+ "a": 3.0,
+ "sigma": 0.0,
+ "p": 1.0,
+ "seed": 0,
+ "channels": 32,
+ "hidden": 128,
+ "trainer": "imitate",
+ "regen": 0.5,
+ "iters": 3000,
+ "nmin": 12,
+ "nmax": 48
+}
