@@ -57,3 +57,22 @@
 - Hand-made asynchronous signals score 0.906 on n = 12–48 versus 0.95–0.985 for the
   learned fixed-length rules, supporting the "most accurate in the training range"
   explanation.
+- Imitation (`py/imitate.py`, student NCA copies the hand-made rule's band at every
+  step, tissues 12–48):
+  - with cuts: stalls at 0.74 agreement; no red band; useless.
+  - without cuts: 0.9995 agreement on training episodes, yet it does *not* inherit
+    the teacher's mechanism. Sizes between the training ones (16, 32) are slightly
+    off, n ≥ 96 fails, and patterns decay after the trained horizon (3n steps).
+    Even step-by-step supervision of the outputs leaves room for a size-specific
+    solution, and gradient descent finds one. (Contrast: final-state training under
+    synchrony found genuinely scale-free signals in 8 of 9 runs.)
+  - with cuts, twice the channels (32) and hidden units (128): also stalls at 0.74;
+    so model size is not what blocks copying the restart behaviour.
+- Precision of learned signal rules (32 replicates, `py/precision.py`):
+  - synchronous with state noise (σ = 0.01–0.05): spread of boundaries at n = 1,024 is
+    0.03–0.08 % of the length, i.e. under one cell; state noise hardly matters.
+  - asynchronous signal rule `A_s0.05_p0.5_r0`: sd(b1/n) = 0.0195, 0.0150, 0.0096,
+    0.0059, 0.0048 for n = 48 … 768 → slope −0.51, the predicted n^−1/2 law.
+    Its second boundary is biased (0.57 → 0.62, drifting toward 2/3 with n) and
+    its spread falls more slowly (slope −0.17); that rule was only 0.86 accurate
+    in training.
