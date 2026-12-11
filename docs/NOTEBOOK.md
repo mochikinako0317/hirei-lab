@@ -121,3 +121,14 @@
   states sit *off* the axes for the first time — e.g. 0.88 at n = 384 with 0.64
   repair (iteration 200), 0.61 with 0.88 (iteration 1,300), 0.67 with 0.68 — but
   none is good at both, and the final rules are worse than either parent type.
+- Grid K (synchronous σ = 0.01, from scratch, cuts on half the tissues, 25 % of
+  iterations on tissues 96–192; 6 seeds): 4 trained well. All 4 repair
+  (0.99–1.00 at n = 48, 0.83–0.92 at n = 192), and accuracy at 2–5× rises to
+  0.78–0.86 (vs ~0.5 for grid C). At 8–21× they still fall to 0.42–0.72.
+  Best rule, K_mix_s0.01_p1_r22: both end bands scale (exponents 1.11, 1.09)
+  but the middle band does not (0.00); blue fraction drifts 0.27 → 0.40 over
+  n = 96–1,024; 0.72 at 8–21× with 0.99 repair — the best compromise so far
+  (previous best 0.67 / 0.68 in G2), but still not both.
+  Reading: showing large tissues during training moves rules toward scaling up
+  to the sizes shown, not beyond.
+- Tradeoff figure now includes G2 and K (purple +), legend moved outside.
