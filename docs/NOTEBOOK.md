@@ -85,3 +85,19 @@
   1 of 4 sync Q runs is even partly scale-free, vs 8 of 9 in grid A). Reading: a
   tight time budget is what *forces* signals; with slack, fixed-length solutions
   are reachable and win.
+- Grid G (fine-tune 6 scale-free synchronous rules with cut training, lr 5e-4,
+  1,500 iterations, snapshots every 100; `py/snaptrack.py`):
+  scaling is lost *first and fast*. Accuracy at n = 384 falls from 0.98–1.00 to
+  0.33–0.67 within 100–200 iterations, while repair has not improved yet
+  (≈ 0.35–0.52). Repair then climbs in 2 of 6 runs (to 0.92–0.97), and those end
+  as fixed-length rules (end-band scaling exponents ≈ 0). The other 4 end with
+  neither property. No run passes through a state with both. The signal solution
+  sits in a narrow basin that the cut objective leaves at once.
+- Noise sweep F (28 more models, async): scale-free rules stay rare at every σ
+  (1/7 at σ = 0 and 1/7 at 0.05; 0 elsewhere); from σ = 0.05 most runs do not
+  train at all. Prediction (b) is not supported.
+- Grid E2 (tissues 24–96): 5 of 8 runs stuck at a one-colour pattern (long rollouts
+  are hard to train). The 2 that trained are both scale-free, including the first
+  scale-free asynchronous rule (0.95 at n = 192–1,024). Weak support for (a);
+  8 more asynchronous seeds queued (E4, 4,000 iterations, lr 1e-3).
+- E3 (48–192) stopped at iteration 250: still one-colour, ~5 h for the full run.

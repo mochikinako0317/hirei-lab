@@ -1,0 +1,23 @@
+n=    8 tmax=    64 acc=0.375 formed=0.00 T*=None f1=0.000±0.000 f2=0.172±0.061
+n=   12 tmax=    96 acc=0.333 formed=0.00 T*=None f1=0.000±0.000 f2=0.188±0.055
+n=   16 tmax=   128 acc=0.312 formed=0.00 T*=None f1=0.000±0.000 f2=0.250±0.044
+n=   24 tmax=   192 acc=0.339 formed=0.00 T*=None f1=0.005±0.014 f2=0.302±0.028
+n=   32 tmax=   256 acc=0.359 formed=0.00 T*=None f1=0.004±0.010 f2=0.332±0.031
+n=   48 tmax=   384 acc=0.370 formed=0.00 T*=None f1=0.003±0.007 f2=0.367±0.010
+n=   64 tmax=   512 acc=0.371 formed=0.00 T*=None f1=0.002±0.005 f2=0.369±0.011
+n=   96 tmax=   768 acc=0.408 formed=0.00 T*=None f1=0.017±0.027 f2=0.391±0.009
+n=  128 tmax=  1024 acc=0.428 formed=0.00 T*=None f1=0.035±0.064 f2=0.393±0.012
+n=  192 tmax=  1536 acc=0.498 formed=0.00 T*=None f1=0.097±0.087 f2=0.401±0.008
+n=  256 tmax=  2048 acc=0.530 formed=0.00 T*=None f1=0.124±0.093 f2=0.406±0.004
+n=  384 tmax=  3072 acc=0.641 formed=0.00 T*=None f1=0.238±0.069 f2=0.407±0.003
+n=  512 tmax=  4096 acc=0.695 formed=0.00 T*=None f1=0.289±0.033 f2=0.410±0.003
+n=  768 tmax=  6144 acc=0.715 formed=0.00 T*=None f1=0.333±0.016 f2=0.412±0.002
+n= 1024 tmax=  8192 acc=0.723 formed=0.00 T*=None f1=0.345±0.025 f2=0.413±0.002
+cut {'n0': 48, 'm': 32, 'side': 'tail', 'acc_before': 0.3723958432674408, 'acc_right_after_cut': 0.5625, 'acc_end': 0.34375, 'f1': 0.0, 'f2': 0.00390625}
+cut {'n0': 48, 'm': 24, 'side': 'tail', 'acc_before': 0.3723958432674408, 'acc_right_after_cut': 0.625, 'acc_end': 0.3333333432674408, 'f1': 0.0, 'f2': 0.15625}
+cut {'n0': 48, 'm': 32, 'side': 'head', 'acc_before': 0.3723958432674408, 'acc_right_after_cut': 0.34375, 'acc_end': 0.34375, 'f1': 0.0, 'f2': 0.0}
+cut {'n0': 48, 'm': 24, 'side': 'head', 'acc_before': 0.3723958432674408, 'acc_right_after_cut': 0.3333333432674408, 'acc_end': 0.3333333432674408, 'f1': 0.0, 'f2': 0.0}
+cut {'n0': 192, 'm': 128, 'side': 'tail', 'acc_before': 0.4941405951976776, 'acc_right_after_cut': 0.74609375, 'acc_end': 0.3359375, 'f1': 0.0, 'f2': 0.025390625}
+cut {'n0': 192, 'm': 96, 'side': 'tail', 'acc_before': 0.4941405951976776, 'acc_right_after_cut': 0.7083333730697632, 'acc_end': 0.3346354365348816, 'f1': 0.0013020833721384406, 'f2': 0.2239583283662796}
+cut {'n0': 192, 'm': 128, 'side': 'head', 'acc_before': 0.4941405951976776, 'acc_right_after_cut': 0.3359375, 'acc_end': 0.3359375, 'f1': 0.0, 'f2': 0.0}
+cut {'n0': 192, 'm': 96, 'side': 'head', 'acc_before': 0.4941405951976776, 'acc_right_after_cut': 0.3333333432674408, 'acc_end': 0.3333333432674408, 'f1': 0.0, 'f2': 0.0}
