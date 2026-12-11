@@ -130,7 +130,7 @@ def run_batch(model, ns, cfgs, dev, sig, pu, regen=0.0):
         ds = torch.cat([torch.zeros_like(ds[:, :, :1]), ds[:, :, 1:]], 2)
         upd = (torch.rand(B, K, 1, W, device=dev) < pu[None, :, None, None]).float()
         s_new = s + ds * upd + sig[None, :, None, None] * torch.randn_like(s) * chan
-        s_new = quantize(s_new.clamp(-1, 1), getattr(model, "quant", 0))
+        s_new = quantize(s_new.clamp(-1, 1), getattr(model, "quant", 0), getattr(model, "qlam", 1.0))
         s = s_new * alive + s * (1 - alive)
         if t in checks:
             bkp = checks[t]
@@ -162,6 +162,7 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--regen", type=float, default=0.0)
     ap.add_argument("--quant", type=int, default=0, help="round states to this many levels (straight-through)")
+    ap.add_argument("--qramp", type=float, default=0.0, help="ramp rounding strength 0 -> 1 over this fraction of iterations")
     ap.add_argument("--logsize", action="store_true", help="sample tissue sizes log-uniformly in nmin..nmax")
     ap.add_argument("--ramp", type=float, default=0.0, help="grow nmax from 2*nmin to nmax over this fraction of iterations")
     ap.add_argument("--mix", default="", help="LO:HI:FRAC — that fraction of iterations uses tissues LO..HI")
@@ -206,11 +207,12 @@ def main():
                    "p": c["p"], "seed": c["seed"], "nmin": args.nmin, "nmax": args.nmax,
                    "channels": args.channels, "hidden": args.hidden, "batch": args.batch,
                    "iters": args.iters, "lr": args.lr, "trainer": "ensemble", "grid": tag,
-                   "regen": args.regen, "init": c["init"], "mix": args.mix, "logsize": args.logsize, "quant": args.quant, "ramp": args.ramp}
+                   "regen": args.regen, "init": c["init"], "mix": args.mix, "logsize": args.logsize, "quant": args.quant, "qramp": args.qramp, "ramp": args.ramp}
             (d / "config.json").write_text(json.dumps(cfg, indent=1))
             torch.save(model.export(k), d / "model.pt")
 
     for it in range(1, args.iters + 1):
+        model.qlam = min(1.0, it / (args.qramp * args.iters)) if args.qramp > 0 else 1.0
         if args.mix and random.random() < float(args.mix.split(":")[2]):
             lo_, hi_ = (int(x) for x in args.mix.split(":")[:2])
             ns = torch.randint(lo_, hi_ + 1, (max(4, args.batch // 2),)).tolist()

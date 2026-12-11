@@ -1,0 +1,23 @@
+{
+ "name": "R_q3_c6_s0_p1_r60",
+ "budget": "lin",
+ "a": 2.0,
+ "sigma": 0.0,
+ "p": 1.0,
+ "seed": 60,
+ "nmin": 12,
+ "nmax": 128,
+ "channels": 6,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 3000,
+ "lr": 0.001,
+ "trainer": "ensemble",
+ "grid": "grid_r6",
+ "regen": 0.5,
+ "init": null,
+ "mix": "",
+ "logsize": true,
+ "quant": 3,
+ "ramp": 0.5
+}

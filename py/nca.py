@@ -51,12 +51,13 @@ def init_state(alive, C):
     return wall_state(B, C, W, alive.device) * (1 - alive)
 
 
-def quantize(x, levels):
-    """round to `levels` evenly spaced values in [-1, 1]; straight-through gradient"""
-    if not levels:
+def quantize(x, levels, lam=1.0):
+    """round to `levels` evenly spaced values in [-1, 1]; straight-through gradient.
+    lam < 1 moves only part of the way to the grid (used to anneal in training)."""
+    if not levels or lam <= 0:
         return x
     q = torch.round((x + 1) * (levels - 1) / 2) * 2 / (levels - 1) - 1
-    return x + (q - x).detach()
+    return x + lam * (q - x).detach()
 
 
 def step(model, s, alive, sigma=0.0, p_update=1.0):

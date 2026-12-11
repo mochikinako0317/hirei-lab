@@ -1,0 +1,4 @@
+R2_q3a_c8_s0_p1_r70 0 1 lin 2 70
+R2_q3a_c8_s0_p1_r71 0 1 lin 2 71
+R2_q3a_c8_s0_p1_r72 0 1 lin 2 72
+R2_q3a_c8_s0_p1_r73 0 1 lin 2 73

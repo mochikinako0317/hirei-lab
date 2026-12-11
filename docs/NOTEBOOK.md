@@ -178,3 +178,10 @@
 - Next (grid R): make the state *discrete* — every channel rounded to 3 levels each
   step (straight-through gradient), no noise; 6 and 8 channels. This is a true
   finite-state CA with 3^5 or 3^7 states per cell, the same class as the hand-made rule.
+- Grid R (hard 3-level rounding from iteration 1): all 8 runs stayed one colour
+  (0.33) for all 3,000 iterations. With zero-initialised updates, every early
+  change is smaller than half a level and is rounded away, so the dynamics never
+  start (the straight-through gradient does not help when the forward pass is
+  frozen). Not a result about finite-state rules, a training failure.
+- Grid R2: same, 8 channels, but the rounding strength is ramped 0 → 1 over the
+  first 60 % of training (`--qramp 0.6`); evaluation uses full rounding.
