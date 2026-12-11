@@ -1,0 +1,20 @@
+{
+ "name": "G2_ft_A_s0.01_p1_r1",
+ "budget": "lin",
+ "a": 2.0,
+ "sigma": 0.01,
+ "p": 1.0,
+ "seed": 0,
+ "nmin": 12,
+ "nmax": 48,
+ "channels": 16,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 1500,
+ "lr": 0.0005,
+ "trainer": "ensemble",
+ "grid": "grid_g2",
+ "regen": 0.5,
+ "init": "A_s0.01_p1_r1",
+ "mix": "96:192:0.25"
+}

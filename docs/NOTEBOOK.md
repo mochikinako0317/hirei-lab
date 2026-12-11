@@ -115,3 +115,9 @@
   both end bands fixed. Prediction (a) — larger training tissues favour signals
   under asynchrony — is supported. Lower learning rate (1e-3) fixed most
   one-colour failures.
+- Grid G2 (as G, but 25 % of iterations use tissues 96–192 as rehearsal; 6 runs,
+  snapshots): rehearsal slows the loss of scaling but does not give both. Scaling
+  still drops in the first 100 iterations in 4 of 6 runs. Best intermediate
+  states sit *off* the axes for the first time — e.g. 0.88 at n = 384 with 0.64
+  repair (iteration 200), 0.61 with 0.88 (iteration 1,300), 0.67 with 0.68 — but
+  none is good at both, and the final rules are worse than either parent type.

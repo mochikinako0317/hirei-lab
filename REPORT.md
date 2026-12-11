@@ -104,6 +104,7 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | precision law in a learned async signal rule | sd(b1/n) slope −0.51 (theory −0.5) |
 | longer time budget n²/4 (grid Q, 8 runs) | no averaging appears; signals disappear even under synchrony; training is harder |
 | fine-tune scale-free rules with cuts (grid G, 6 runs, snapshots) | scaling is lost within 100–200 iterations, *before* repair improves; 2 runs end as fixed-length repairers, 4 with neither |
+| fine-tune with cuts + 25 % large-tissue rehearsal (grid G2, 6 runs) | intermediate compromises appear (best 0.88 / 0.64, 0.61 / 0.88, 0.67 / 0.68) but never both; final rules worse at both |
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
