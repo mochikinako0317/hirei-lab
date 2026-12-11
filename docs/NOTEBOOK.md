@@ -76,3 +76,12 @@
     Its second boundary is biased (0.57 → 0.62, drifting toward 2/3 with n) and
     its spread falls more slowly (slope −0.17); that rule was only 0.86 accurate
     in training.
+- Grid Q (time budget n²/4 instead of 2n; 8 models, σ ∈ {0, .02} × p ∈ {1, .5} × 2 seeds):
+  H2 ("a loose time budget selects averaging") is **not supported**. No rule scales
+  all three bands; none shows the n² timing or the smooth profile of averaging.
+  Training is also worse: 4 of 8 reach only 0.44–0.84 inside the training range
+  (rollouts up to 1,152 steps; long back-propagation is a likely confound). The
+  synchronous runs lose the selection for signals that the 2n budget gave (only
+  1 of 4 sync Q runs is even partly scale-free, vs 8 of 9 in grid A). Reading: a
+  tight time budget is what *forces* signals; with slack, fixed-length solutions
+  are reachable and win.

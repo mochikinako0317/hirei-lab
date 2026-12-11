@@ -1,0 +1,19 @@
+{
+ "name": "F_s0.05_p0.5_r4",
+ "budget": "lin",
+ "a": 2.0,
+ "sigma": 0.05,
+ "p": 0.5,
+ "seed": 4,
+ "nmin": 12,
+ "nmax": 48,
+ "channels": 16,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 3000,
+ "lr": 0.002,
+ "trainer": "ensemble",
+ "grid": "grid_f",
+ "regen": 0.0,
+ "init": null
+}
