@@ -108,6 +108,7 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | cuts + 25 % large tissues from scratch (grid K, 6 runs) | 4 trained: repair 0.99–1.00, accuracy 0.78–0.86 at 2–5× but 0.42–0.72 at 8–21×; best rule scales the end bands, not the middle — best compromise so far, still not both |
 | cut training on tissues 24–96 (grid L, 8 runs) | all repair, none scales (end bands fixed in all 8), despite E4 flipping to signals without cuts |
 | score the hand-made rule with the training objective (`py/budget_check.py`) | 0.97–0.99 on 12–48 and 0.98–0.99 on 24–96 (±1-cell rounding); learned fixed-length rules score 0.99–1.00 there — the objective does not prefer the rule that does both |
+| size curriculum, log-uniform 12–128, with cuts (grid N, 6 runs) | all train: 0.90–1.00 on the whole range and repair 0.83–0.99, matching the hand-made rule's 0.98–0.99 in range; outside it 0.36–0.43 at 1,024 — fixed-length rules fitted to 12–128 |
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
@@ -129,7 +130,10 @@ So the trade-off is not a law of local rules; it is about what training finds.
    (`py/budget_check.py`). With cuts, nothing rewards the general rule.
    When large tissues are mixed in (grid K) the objective does prefer it
    (hand-made 0.99 vs learned 0.71–0.96 on 96–192), yet training stops at a
-   compromise: the second obstacle is optimisation, not the objective.
+   compromise. A size curriculum (grid N) removes that gap — but by finding a
+   better range-fitting rule, which brings back obstacle (1). The network can
+   fit widths over at least a ten-fold size range, so no finite range of
+   training sizes forces the general rule with this objective.
 3. The scale-free signal solution is a **narrow basin**: any pressure toward
    repair leaves it at once, and nothing in the training range rewards staying.
 4. The rule that does both needs coordinated, multi-stage behaviour (a restart

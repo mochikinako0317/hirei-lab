@@ -155,3 +155,17 @@
   both, and training still does not find it. Two separate obstacles:
   (1) narrow range — the objective is indifferent (L, C);
   (2) wide range — the objective prefers it, optimisation stops at a compromise (K).
+- Grid N (curriculum: sizes log-uniform 12–128, upper size ramped 24 → 128 over
+  the first half, cuts on half the tissues, 3,000 iterations, lr 1e-3; 3 sync
+  σ = 0.01 + 3 async σ = 0.02): **all 6 train**, accuracy 0.90–1.00 over the
+  whole range 24–128 and repair 0.96–0.99 at n = 48 and 0.83–0.98 at n = 192.
+  This removes K's gap: on the same range the hand-made rule scores 0.977–0.990
+  (log-uniform 12–128), so the learned rules now match it inside the range.
+  But beyond the range they fall off (0.67–0.84 at 192, 0.36–0.43 at 1,024);
+  end-band exponents ≈ 0 in 4 of 6, white ≈ 1.2–1.4. They are fixed-length
+  rules that fit 12–128.
+  Reading: the curriculum fixed the optimisation obstacle, and that sent the
+  learner straight back to obstacle (1): once a range-fitting rule is found, the
+  objective has nothing left to prefer. A 16-channel network can fit widths
+  across at least a ten-fold size range, so no finite training range of this
+  kind forces the general rule.
