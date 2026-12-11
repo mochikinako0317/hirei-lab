@@ -1,0 +1,6 @@
+N_curr_s0.01_p1_r40 0.01 1 lin 2 40
+N_curr_s0.02_p0.5_r40 0.02 0.5 lin 2 40
+N_curr_s0.01_p1_r41 0.01 1 lin 2 41
+N_curr_s0.02_p0.5_r41 0.02 0.5 lin 2 41
+N_curr_s0.01_p1_r42 0.01 1 lin 2 42
+N_curr_s0.02_p0.5_r42 0.02 0.5 lin 2 42

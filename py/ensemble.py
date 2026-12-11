@@ -10,6 +10,7 @@ GRIDFILE lines: NAME sigma p kind a seed   (kind = lin | quad)
 """
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 
@@ -160,6 +161,8 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--regen", type=float, default=0.0)
+    ap.add_argument("--logsize", action="store_true", help="sample tissue sizes log-uniformly in nmin..nmax")
+    ap.add_argument("--ramp", type=float, default=0.0, help="grow nmax from 2*nmin to nmax over this fraction of iterations")
     ap.add_argument("--mix", default="", help="LO:HI:FRAC — that fraction of iterations uses tissues LO..HI")
     ap.add_argument("--snap", type=int, default=0, help="also save a copy every SNAP iterations")
     args = ap.parse_args()
@@ -201,7 +204,7 @@ def main():
                    "p": c["p"], "seed": c["seed"], "nmin": args.nmin, "nmax": args.nmax,
                    "channels": args.channels, "hidden": args.hidden, "batch": args.batch,
                    "iters": args.iters, "lr": args.lr, "trainer": "ensemble", "grid": tag,
-                   "regen": args.regen, "init": c["init"], "mix": args.mix}
+                   "regen": args.regen, "init": c["init"], "mix": args.mix, "logsize": args.logsize, "ramp": args.ramp}
             (d / "config.json").write_text(json.dumps(cfg, indent=1))
             torch.save(model.export(k), d / "model.pt")
 
@@ -210,7 +213,15 @@ def main():
             lo_, hi_ = (int(x) for x in args.mix.split(":")[:2])
             ns = torch.randint(lo_, hi_ + 1, (max(4, args.batch // 2),)).tolist()
         else:
-            ns = torch.randint(args.nmin, args.nmax + 1, (args.batch,)).tolist()
+            hi = args.nmax
+            if args.ramp > 0:
+                f = min(1.0, it / (args.ramp * args.iters))
+                hi = int(round(2 * args.nmin * (args.nmax / (2 * args.nmin)) ** f))
+            if args.logsize:
+                lo_l, hi_l = math.log(args.nmin), math.log(hi + 1)
+                ns = [int(math.exp(lo_l + (hi_l - lo_l) * random.random())) for _ in range(args.batch)]
+            else:
+                ns = torch.randint(args.nmin, hi + 1, (args.batch,)).tolist()
         loss, acc = run_batch(model, ns, cfgs, dev, sig, pu, args.regen)
         opt.zero_grad()
         loss.sum().backward()
