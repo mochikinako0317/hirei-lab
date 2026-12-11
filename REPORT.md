@@ -106,6 +106,8 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | fine-tune scale-free rules with cuts (grid G, 6 runs, snapshots) | scaling is lost within 100–200 iterations, *before* repair improves; 2 runs end as fixed-length repairers, 4 with neither |
 | fine-tune with cuts + 25 % large-tissue rehearsal (grid G2, 6 runs) | intermediate compromises appear (best 0.88 / 0.64, 0.61 / 0.88, 0.67 / 0.68) but never both; final rules worse at both |
 | cuts + 25 % large tissues from scratch (grid K, 6 runs) | 4 trained: repair 0.99–1.00, accuracy 0.78–0.86 at 2–5× but 0.42–0.72 at 8–21×; best rule scales the end bands, not the middle — best compromise so far, still not both |
+| cut training on tissues 24–96 (grid L, 8 runs) | all repair, none scales (end bands fixed in all 8), despite E4 flipping to signals without cuts |
+| score the hand-made rule with the training objective (`py/budget_check.py`) | 0.97–0.99 on 12–48 and 0.98–0.99 on 24–96 (±1-cell rounding); learned fixed-length rules score 0.99–1.00 there — the objective does not prefer the rule that does both |
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
@@ -121,9 +123,13 @@ So the trade-off is not a law of local rules; it is about what training finds.
    updates makes signals the exact solution; random updates make signals noisy
    at small n, and cut training rewards fast local repair — both favour fixed
    lengths.
-2. The scale-free signal solution is a **narrow basin**: any pressure toward
+2. Inside a finite training range the objective **cannot distinguish** a rule
+   that scales and repairs from one that fits the widths of the sizes it saw;
+   the hand-made rule even scores slightly lower there because of rounding
+   (`py/budget_check.py`). With cuts, nothing rewards the general rule.
+3. The scale-free signal solution is a **narrow basin**: any pressure toward
    repair leaves it at once, and nothing in the training range rewards staying.
-3. The rule that does both needs coordinated, multi-stage behaviour (a restart
+4. The rule that does both needs coordinated, multi-stage behaviour (a restart
    round) whose benefit appears only at sizes the training never shows.
 
 ## 7. Limitations

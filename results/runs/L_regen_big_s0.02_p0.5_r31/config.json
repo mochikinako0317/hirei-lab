@@ -1,0 +1,20 @@
+{
+ "name": "L_regen_big_s0.02_p0.5_r31",
+ "budget": "lin",
+ "a": 2.0,
+ "sigma": 0.02,
+ "p": 0.5,
+ "seed": 31,
+ "nmin": 24,
+ "nmax": 96,
+ "channels": 16,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 4000,
+ "lr": 0.001,
+ "trainer": "ensemble",
+ "grid": "grid_l",
+ "regen": 0.5,
+ "init": null,
+ "mix": ""
+}

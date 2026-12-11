@@ -132,3 +132,20 @@
   Reading: showing large tissues during training moves rules toward scaling up
   to the sizes shown, not beyond.
 - Tradeoff figure now includes G2 and K (purple +), legend moved outside.
+- Grid L (cut training on tissues 24–96, 4,000 iterations, lr 1e-3; 4 synchronous
+  σ = 0.01 + 4 asynchronous σ = 0.02 seeds): all 8 train, all repair (0.79–0.997 at
+  n = 48, 0.73–0.96 at n = 192), **none scales**: blue exponent ≈ 0 in all 8, red
+  ≈ 0 in 6. Accuracy is 0.96–1.00 up to n = 96 and falls to 0.66–0.79 at n = 192.
+  Contrast E4 (same larger range, no cuts: 0 fixed-length). Cut training overrides
+  the training-range effect.
+- Why (`py/budget_check.py`): under the *exact training objective* the hand-made
+  restart rule is not better than what the learner finds. Mean accuracy at the
+  loss checkpoints, n = 12–48: blank 0.987, after cuts 0.972–0.974 (it reaches its
+  final state before T; the shortfall is ±1-cell rounding of speed-ratio
+  boundaries). On 24–96: 0.983–0.994. The learned fixed-length L rules reach
+  0.99–1.00 on 24–96 (synchronous). So inside any finite training range a rule that
+  fits the widths of those sizes scores as well as or better than the scale-free
+  one; the objective cannot tell them apart, and the fitted rule is easier to reach.
+  Without cuts (E4) signals are also good in range and are picked at the larger
+  range; with cuts the signal rules lose on repair, the restart rule ties at best,
+  and fixed lengths win.
