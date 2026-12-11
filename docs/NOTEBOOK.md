@@ -106,3 +106,12 @@
   (repair 0.99–1.00, end-band exponents ≈ 0); 3 are stuck at one colour (all 6n
   synchronous runs fail or half-fail). More time for repair does not open the way
   to restart-like rules; long rollouts again hurt training.
+- Grid E4 (asynchronous p = 0.5, σ = 0.02, tissues 24–96, 4,000 iterations, lr 1e-3,
+  8 seeds): 7 of 8 trained (in-range accuracy 0.82–0.97). **Mechanism flipped**:
+  3 of 7 are fully scale-free (all three exponents 0.93–1.07; accuracy at
+  n = 384–1,024 up to 0.956) and the other 4 scale two of three bands; none is a
+  fixed-length rule. Repair is poor (0.41–0.61), as for synchronous signal rules.
+  Compare tissues 12–48 under the same noise: 1 scale-free rule in 25, most with
+  both end bands fixed. Prediction (a) — larger training tissues favour signals
+  under asynchrony — is supported. Lower learning rate (1e-3) fixed most
+  one-colour failures.

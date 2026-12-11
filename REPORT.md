@@ -107,12 +107,15 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
-| larger training tissues 24–96 (grid E2) | 5 of 8 fail to train; the 2 that train are both scale-free, including the first scale-free asynchronous rule (0.95 at n = 192–1,024) |
+| larger training tissues 24–96 (grid E2, lr 2e-3) | 5 of 8 fail to train; the 2 that train are both scale-free |
+| same, asynchronous, lr 1e-3, 4,000 iterations (grid E4, 8 seeds) | 7 train; 3 fully scale-free, 4 scale two of three bands, **none** fixed-length (vs 1 scale-free in 25 when trained on 12–48); repair 0.41–0.61 |
 
 ## 6. Interpretation (current)
 
 1. The learner picks whichever mechanism is most accurate **inside the training
-   range under the given time budget**. A tight budget (∝ n) with synchronous
+   range under the given time budget**. Grid E4 confirms the key prediction:
+   moving the training range from 12–48 to 24–96 cells flips asynchronous rules
+   from fixed lengths to signals. A tight budget (∝ n) with synchronous
    updates makes signals the exact solution; random updates make signals noisy
    at small n, and cut training rewards fast local repair — both favour fixed
    lengths.

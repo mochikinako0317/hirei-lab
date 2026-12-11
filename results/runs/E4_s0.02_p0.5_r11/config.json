@@ -1,0 +1,20 @@
+{
+ "name": "E4_s0.02_p0.5_r11",
+ "budget": "lin",
+ "a": 2.0,
+ "sigma": 0.02,
+ "p": 0.5,
+ "seed": 11,
+ "nmin": 24,
+ "nmax": 96,
+ "channels": 16,
+ "hidden": 64,
+ "batch": 16,
+ "iters": 4000,
+ "lr": 0.001,
+ "trainer": "ensemble",
+ "grid": "grid_e4",
+ "regen": 0.0,
+ "init": null,
+ "mix": ""
+}
