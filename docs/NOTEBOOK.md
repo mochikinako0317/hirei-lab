@@ -101,3 +101,8 @@
   scale-free asynchronous rule (0.95 at n = 192–1,024). Weak support for (a);
   8 more asynchronous seeds queued (E4, 4,000 iterations, lr 1e-3).
 - E3 (48–192) stopped at iteration 250: still one-colour, ~5 h for the full run.
+- Grid H (cut training with budgets 4n and 6n, 9 runs): no rule both scales and
+  repairs. The 3 runs that trained well (budget 4n) are fixed-length repairers
+  (repair 0.99–1.00, end-band exponents ≈ 0); 3 are stuck at one colour (all 6n
+  synchronous runs fail or half-fail). More time for repair does not open the way
+  to restart-like rules; long rollouts again hurt training.

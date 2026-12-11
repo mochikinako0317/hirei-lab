@@ -105,6 +105,7 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | longer time budget n²/4 (grid Q, 8 runs) | no averaging appears; signals disappear even under synchrony; training is harder |
 | fine-tune scale-free rules with cuts (grid G, 6 runs, snapshots) | scaling is lost within 100–200 iterations, *before* repair improves; 2 runs end as fixed-length repairers, 4 with neither |
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
+| looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
 | larger training tissues 24–96 (grid E2) | 5 of 8 fail to train; the 2 that train are both scale-free, including the first scale-free asynchronous rule (0.95 at n = 192–1,024) |
 
