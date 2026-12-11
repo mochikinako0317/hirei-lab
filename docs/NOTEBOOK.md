@@ -169,3 +169,12 @@
   objective has nothing left to prefer. A 16-channel network can fit widths
   across at least a ten-fold size range, so no finite training range of this
   kind forces the general rule.
+- Grid P (as N, synchronous σ = 0.01, but only 6 or 8 state channels, i.e. 2 or 4
+  hidden channels besides wall + 3 bands; 4 seeds each): all 8 fit 12–128
+  (0.91–1.00) and repair (0.97–1.00 at 48, 0.76–0.98 at 192). Less memory does
+  **not** force scaling: outside the range 0.37–0.67 at 1,024; one partial
+  exception (P_c8_r51: 0.81 at 384, 0.62 at 1,024). Continuous channels can
+  count finely, so two hidden channels suffice to fit widths over 12–128.
+- Next (grid R): make the state *discrete* — every channel rounded to 3 levels each
+  step (straight-through gradient), no noise; 6 and 8 channels. This is a true
+  finite-state CA with 3^5 or 3^7 states per cell, the same class as the hand-made rule.

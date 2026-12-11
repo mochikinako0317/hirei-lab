@@ -27,6 +27,7 @@ def load(name):
     cfg = json.loads((d / "config.json").read_text())
     m = NCA(cfg["channels"], cfg["hidden"])
     m.load_state_dict(torch.load(d / "model.pt", map_location="cpu"))
+    m.quant = cfg.get("quant", 0)
     m.eval()
     return m, cfg, d
 

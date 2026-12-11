@@ -51,6 +51,14 @@ def init_state(alive, C):
     return wall_state(B, C, W, alive.device) * (1 - alive)
 
 
+def quantize(x, levels):
+    """round to `levels` evenly spaced values in [-1, 1]; straight-through gradient"""
+    if not levels:
+        return x
+    q = torch.round((x + 1) * (levels - 1) / 2) * 2 / (levels - 1) - 1
+    return x + (q - x).detach()
+
+
 def step(model, s, alive, sigma=0.0, p_update=1.0):
     ds = model.delta(s)
     ds[:, 0] = 0
@@ -62,7 +70,7 @@ def step(model, s, alive, sigma=0.0, p_update=1.0):
         noise = sigma * torch.randn_like(s)
         noise[:, 0] = 0
         s_new = s_new + noise
-    s_new = s_new.clamp(-1.0, 1.0)
+    s_new = quantize(s_new.clamp(-1.0, 1.0), getattr(model, "quant", 0))
     return s_new * alive + s * (1 - alive)
 
 
