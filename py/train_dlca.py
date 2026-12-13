@@ -49,7 +49,7 @@ def masks(ph, W, dev):
     return alive, tgt
 
 
-def rollout(circ, ns, plans, k, dev, p_update, train=True):
+def rollout(circ, ns, plans, k, dev, p_update, train=True, bin_w=0.0):
     K = circ.K
     B, W = len(ns), max(ns) + 2
     wall = wall_state(k, dev)
@@ -81,6 +81,8 @@ def rollout(circ, ns, plans, k, dev, p_update, train=True):
             s = checkpoint(ca_step, circ, s, alive, wall, p_update, use_reentrant=False)
         else:
             s = ca_step(circ, s, alive, wall, p_update)
+        if bin_w > 0:
+            loss = loss + bin_w * (s * (1 - s))[..., 1:].mean((1, 2, 3)) * 4 * len(checks) / T
         if t in checks:
             for b, phi in checks[t]:
                 a_m, tgt = ph_masks[b][phi]
@@ -107,9 +109,14 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--iters", type=int, default=2000)
     ap.add_argument("--lr", type=float, default=0.05)
+    ap.add_argument("--bin", type=float, default=0.0, help="weight of the penalty on non-binary states")
     ap.add_argument("--tau0", type=float, default=1.0)
     ap.add_argument("--tau1", type=float, default=1.0, help="temperature at the end (geometric schedule)")
     ap.add_argument("--init", default="", help="start from results/dl_runs/INIT/model.pt (same k, widths, seeds)")
+    ap.add_argument("--gnorm", action="store_true", help="normalise each model's gradient to unit norm (drop non-finite)")
+    ap.add_argument("--gumbel", action="store_true", help="Gumbel noise on gate logits, fixed per rollout (use with --st)")
+    ap.add_argument("--pass_value", type=float, default=10.0)
+    ap.add_argument("--init_std", type=float, default=0.0)
     ap.add_argument("--st", action="store_true", help="straight-through training (forward runs the hard rule)")
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -118,7 +125,7 @@ def main():
     widths = [int(x) for x in args.widths.split(",")] if args.widths else []
     torch.manual_seed(seeds[0])
     random.seed(seeds[0])
-    circ = Circuit(len(seeds), args.k, widths, seeds).to(dev)
+    circ = Circuit(len(seeds), args.k, widths, seeds, args.pass_value, args.init_std).to(dev)
     circ.st = args.st
     if args.init:
         circ.load_state_dict(torch.load(ROOT / "results" / "dl_runs" / args.init / "model.pt", map_location=dev))
@@ -134,11 +141,19 @@ def main():
         ns = [random.randint(args.nmin, args.nmax) for _ in range(args.batch)]
         plans = plan(ns, args.regen, args.a)
         circ.hard = False
-        loss, soft_acc = rollout(circ, ns, plans, args.k, dev, args.p, train=True)
+        if args.gumbel:
+            circ.sample_noise()
+        loss, soft_acc = rollout(circ, ns, plans, args.k, dev, args.p, train=True, bin_w=args.bin)
         opt.zero_grad()
         loss.sum().backward()
-        for p in circ.parameters():
-            p.grad.clamp_(-100, 100)
+        if args.gnorm:
+            gs = [p.grad.nan_to_num(0.0, 0.0, 0.0) for p in circ.parameters()]
+            nrm = torch.sqrt(sum((g ** 2).sum((1, 2)) for g in gs)) + 1e-8      # per model
+            for p, g in zip(circ.parameters(), gs):
+                p.grad = g / nrm[:, None, None]
+        else:
+            for p in circ.parameters():
+                p.grad.clamp_(-100, 100)
         opt.step()
         if it % 50 == 0 or it <= 2:
             circ.hard = True

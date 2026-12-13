@@ -1,0 +1,40 @@
+{
+ "name": "sync_k8_bin",
+ "k": 8,
+ "widths": [
+  64,
+  64,
+  32
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "p": 1.0,
+ "regen": 0.0,
+ "a": 2,
+ "nmin": 12,
+ "nmax": 48,
+ "batch": 16,
+ "iters": 1000,
+ "lr": 0.02,
+ "bin": 1.0,
+ "tau0": 0.03,
+ "tau1": 0.03,
+ "init": "sync_k8_anneal",
+ "st": false,
+ "device": "cuda",
+ "dims": [
+  24,
+  64,
+  64,
+  32,
+  8
+ ]
+}

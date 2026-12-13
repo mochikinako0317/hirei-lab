@@ -49,7 +49,7 @@ def wiring(m, o, gen):
 
 
 class Circuit(nn.Module):
-    def __init__(self, K, k, widths, seeds, pass_value=10.0):
+    def __init__(self, K, k, widths, seeds, pass_value=10.0, init_std=0.0):
         super().__init__()
         self.K, self.k = K, k
         dims = [3 * k] + list(widths) + [k]
@@ -65,24 +65,30 @@ class Circuit(nn.Module):
                 bi.append(b)
             self.register_buffer(f"a{li}", torch.stack(ai))   # (K, o)
             self.register_buffer(f"b{li}", torch.stack(bi))
-            lg = torch.zeros(K, o, 16)
-            lg[:, :, PASS_A] = pass_value
+            g = torch.Generator().manual_seed(int(seeds[0]) * 31 + li)
+            lg = torch.randn(K, o, 16, generator=g) * init_std
+            lg[:, :, PASS_A] += pass_value
             self.logits.append(nn.Parameter(lg))
         self.register_buffer("G", GATES.clone())
         self.hard = False
         self.st = False   # straight-through: forward = hard gates, gradient = softmax
         self.tau = 1.0    # softmax temperature for soft training
+        self.noise = None # per-layer Gumbel noise, fixed for one rollout (Gumbel straight-through)
 
     def coeffs(self, li):
         lg = self.logits[li]
         if self.hard:
             p = torch.nn.functional.one_hot(lg.argmax(-1), 16).float()
         elif self.st:
-            soft = torch.softmax(lg / self.tau, -1)
-            p = torch.nn.functional.one_hot(lg.argmax(-1), 16).float() + soft - soft.detach()
+            z = lg if self.noise is None else lg + self.noise[li]
+            soft = torch.softmax(z / self.tau, -1)
+            p = torch.nn.functional.one_hot(z.argmax(-1), 16).float() + soft - soft.detach()
         else:
             p = torch.softmax(lg / self.tau, -1)
         return p @ self.G                                    # (K, o, 4)
+
+    def sample_noise(self):
+        self.noise = [-torch.log(-torch.log(torch.rand_like(lg).clamp(1e-9, 1 - 1e-9))) for lg in self.logits]
 
     def forward(self, x):
         """x: (K, N, m) in [0, 1] -> (K, N, k)"""

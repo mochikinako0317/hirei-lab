@@ -222,3 +222,18 @@
   pass-through init: loss rises 1.0 → 2.0 in 150 iterations. Dropped.
 - Now: warm start from sync_k8, temperature annealed 1 → 0.03 over 2,000 iterations
   (lr 0.02), so the soft model is pushed gradually to one-hot gates.
+- Temperature anneal 1 → 0.03 (warm start, 2,000 it): soft accuracy at τ = 0.03 is
+  0.74–0.93 but hard 0.00–0.35. Cause: near-tied gates (top-2 logit gap < 0.05 for
+  3–8 % of first-layer gates, up to 25–38 % of last-layer gates in two models); the
+  soft model mixes tied functions into intermediate values.
+- Penalty on non-binary states (weight 1, τ = 0.03, 1,000 it): hard ≤ 0.37, and
+  NaNs in 4 of 8 models.
+- Gumbel straight-through (Yousefi et al. 2025, arXiv 2506.07500; forward = hard rule
+  with Gumbel noise fixed per rollout, backward = Gumbel-softmax τ = 1; N(0,1) init
+  with pass bias 0 or 3): no learning in 200–300 iterations; NaNs from exploding
+  gradients through 100–200 hard steps. Per-model gradient normalisation removes the
+  NaNs but not the failure, also with lr 0.1 and tissues 6–24.
+- Status: 6 variants, none gives a working hard rule. DiffLogic CA was shown on
+  12–50-step, fixed-size 2D tasks; the proportion task needs 100–200 recurrent steps
+  of long-range signalling. Bottleneck = training finite-state rules by gradients
+  over long horizons, the same wall as grids R/R2/S in chapter 1.
