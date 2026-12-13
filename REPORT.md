@@ -113,7 +113,7 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
 | larger training tissues 24–96 (grid E2, lr 2e-3) | 5 of 8 fail to train; the 2 that train are both scale-free |
-| same, asynchronous, lr 1e-3, 4,000 iterations (grid E4, 8 seeds) | 7 train; 3 fully scale-free, 4 scale two of three bands, **none** fixed-length (vs 1 scale-free in 25 when trained on 12–48); repair 0.41–0.61 |
+| same, asynchronous, lr 1e-3, 4,000 iterations (grid E4, 8 seeds) | 7 train; 3 fully scale-free, none with both end bands fixed (matched σ = 0.02 on 12–48: 5 of 7 fixed, 0 scale-free; Fisher p = 0.010); repair 0.41–0.61. Confound: more iterations, lower lr |
 
 ## 6. Interpretation (current)
 

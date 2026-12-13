@@ -185,3 +185,15 @@
   frozen). Not a result about finite-state rules, a training failure.
 - Grid R2: same, 8 channels, but the rounding strength is ramped 0 → 1 over the
   first 60 % of training (`--qramp 0.6`); evaluation uses full rounding.
+
+## 2026-12-13 — correction while making slides
+- The E4 line above overstates. By the 0.85–1.15 rule, E4 has 3 fully scale-free
+  rules and 4 "mixed" ones (one end band or the middle out of range), not "4 that
+  scale two of three bands". What holds: none of the 7 has both end bands fixed
+  (|exponent| < 0.3). Likewise "most" 12–48 async rules having both ends fixed is
+  only 9 of 25 over σ ≤ 0.03.
+- Matched comparison (asynchronous σ = 0.02 only): 12–48 → 5 of 7 with both end
+  bands fixed, 0 fully scale-free, accuracy at 8–21× 0.39–0.47; 24–96 (E4) → 0 of
+  7 fixed, 3 fully scale-free, up to 0.96. Fisher exact, one-sided, ends-fixed 5/7
+  vs 0/7: p = 0.010. Confound: E4 also used 4,000 iterations and lr 1e-3 (A/F:
+  3,000, 2e-3).
