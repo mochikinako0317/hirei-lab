@@ -197,3 +197,14 @@
   7 fixed, 3 fully scale-free, up to 0.96. Fisher exact, one-sided, ends-fixed 5/7
   vs 0/7: p = 0.010. Confound: E4 also used 4,000 iterations and lr 1e-3 (A/F:
   3,000, 2e-3).
+- Grid R2 (rounding ramped 0 → 1 over 60 %): 0.72–0.81 at iteration 50 with weak
+  rounding, then all 4 collapse to one colour by iteration 1,000 (λ ≈ 0.55); eval
+  0.33 everywhere. (Two host-sleep pauses stretched wall time to 33 h; no errors.)
+- Grid S (warm start from the 8-channel P rules, rounding to 3 or 5 levels ramped
+  over 80 % of 2,000 iterations, lr 5e-4): the start is good (0.69–0.89 at
+  iteration 250 for some seeds) but all 8 collapse to one colour as rounding
+  strengthens (3 levels by ~1,000, 5 levels by ~1,600). Final eval 0.33–0.36.
+  Conclusion: with straight-through rounding, gradient training does not yield
+  working finite-state rules here, even from a working continuous rule. The
+  discrete-state route is recorded as a negative result; it cannot test whether a
+  finite-state bias would favour the general rule.

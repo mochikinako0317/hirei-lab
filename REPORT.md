@@ -1,6 +1,6 @@
 # Proportion without a ruler — what learned local rules do, and what they cannot find
 
-*Draft, 2026-12-11. Numbers come from `results/summary.csv` and the run directories;
+*2026-12-13. Numbers come from `results/summary.csv` and the run directories;
 the day-by-day record is `docs/NOTEBOOK.md`.*
 
 ## 1. Question
@@ -109,6 +109,8 @@ So the trade-off is not a law of local rules; it is about what training finds.
 | cut training on tissues 24–96 (grid L, 8 runs) | all repair, none scales (end bands fixed in all 8), despite E4 flipping to signals without cuts |
 | score the hand-made rule with the training objective (`py/budget_check.py`) | 0.97–0.99 on 12–48 and 0.98–0.99 on 24–96 (±1-cell rounding); learned fixed-length rules score 0.99–1.00 there — the objective does not prefer the rule that does both |
 | size curriculum, log-uniform 12–128, with cuts (grid N, 6 runs) | all train: 0.90–1.00 on the whole range and repair 0.83–0.99, matching the hand-made rule's 0.98–0.99 in range; outside it 0.36–0.43 at 1,024 — fixed-length rules fitted to 12–128 |
+| fewer state channels, 6 or 8 (grid P, 8 runs) | still fit 12–128 with repair; 0.37–0.67 at 1,024 |
+| round states to 3 levels: from scratch (R), ramped (R2), from a working rule with 3 or 5 levels (S) | all 20 runs end at one colour; finite-state rules could not be trained this way (negative result) |
 | imitate the hand-made rule step by step (`py/imitate.py`) | without cuts: 0.9995 on training episodes but still size-specific outside them; with cuts: stalls at 0.74, also with twice the capacity |
 | looser budget for repair, 4n and 6n (grid H, 9 runs) | still only fixed-length repairers (3 trained well); 6n runs mostly fail to train |
 | more noise under asynchrony (grid F) | does not favour signals; σ ≥ 0.05 mostly fails to train |
@@ -149,9 +151,23 @@ So the trade-off is not a law of local rules; it is about what training finds.
 
 ## 8. Next
 
-- More asynchronous seeds on larger tissues (grid E4).
-- Rehearsal: fine-tune scale-free rules with cuts while mixing in large tissues
-  (grid G2), and the same from scratch (grid K).
-- Better optimisation for long rollouts (size curriculum, truncated
-  back-propagation) to test the large-tissue prediction cleanly.
-- 2D.
+- An objective that looks outside the training range: select or regularise with
+  a held-out set of *larger* sizes, the only signal that separates the general
+  rule from range-fitted ones.
+- Training finite-state rules by other means (discrete search, evolution seeded
+  from gradient-trained rules), since straight-through rounding failed (R, R2, S).
+- Better optimisation for long rollouts (truncated back-propagation) to repeat
+  the larger-tissue comparison with matched iterations and learning rate.
+- 2D, and proportion during growth.
+
+## 9. Novelty, honestly
+
+The mechanisms themselves (signals with speed ratios; fixed lengths) are known
+from evolved CAs and hand-designed algorithms. What is new here, as far as I
+found: gradient-trained rules with no external gradient tested up to 21× the
+training size; the dependence of the learned mechanism on update order and on
+training size (a 7 vs 7 comparison, p = 0.010, with a confound); and the
+separation of why a scale-and-repair rule, which exists, is not learned —
+the objective is indifferent inside any range the network can fit, and
+optimisation stalls when it is not. Kremser et al. 2024 could only be compared
+from its abstract and reviews.
