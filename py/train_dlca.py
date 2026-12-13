@@ -107,6 +107,10 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--iters", type=int, default=2000)
     ap.add_argument("--lr", type=float, default=0.05)
+    ap.add_argument("--tau0", type=float, default=1.0)
+    ap.add_argument("--tau1", type=float, default=1.0, help="temperature at the end (geometric schedule)")
+    ap.add_argument("--init", default="", help="start from results/dl_runs/INIT/model.pt (same k, widths, seeds)")
+    ap.add_argument("--st", action="store_true", help="straight-through training (forward runs the hard rule)")
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     dev = torch.device(args.device)
@@ -115,6 +119,9 @@ def main():
     torch.manual_seed(seeds[0])
     random.seed(seeds[0])
     circ = Circuit(len(seeds), args.k, widths, seeds).to(dev)
+    circ.st = args.st
+    if args.init:
+        circ.load_state_dict(torch.load(ROOT / "results" / "dl_runs" / args.init / "model.pt", map_location=dev))
     opt = torch.optim.AdamW(circ.parameters(), lr=args.lr, betas=(0.9, 0.99), weight_decay=1e-2)
     out = ROOT / "results" / "dl_runs" / args.name
     out.mkdir(parents=True, exist_ok=True)
@@ -123,6 +130,7 @@ def main():
     log = open(out / "train.log", "a")
     t0 = time.time()
     for it in range(1, args.iters + 1):
+        circ.tau = args.tau0 * (args.tau1 / args.tau0) ** ((it - 1) / max(1, args.iters - 1))
         ns = [random.randint(args.nmin, args.nmax) for _ in range(args.batch)]
         plans = plan(ns, args.regen, args.a)
         circ.hard = False
@@ -138,7 +146,7 @@ def main():
                 _, hard_acc = rollout(circ, ns, plans, args.k, dev, args.p, train=False)
             circ.hard = False
             line = (f"{it} {time.time() - t0:.0f}s loss " + " ".join(f"{x:.3f}" for x in loss.tolist())
-                    + " | hard " + " ".join(f"{x:.3f}" for x in hard_acc.tolist()))
+                    + " | hard " + " ".join(f"{x:.3f}" for x in hard_acc.tolist()) + f" | tau {circ.tau:.3f}")
             print(line, flush=True)
             log.write(line + "\n")
             log.flush()

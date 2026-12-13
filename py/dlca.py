@@ -70,13 +70,18 @@ class Circuit(nn.Module):
             self.logits.append(nn.Parameter(lg))
         self.register_buffer("G", GATES.clone())
         self.hard = False
+        self.st = False   # straight-through: forward = hard gates, gradient = softmax
+        self.tau = 1.0    # softmax temperature for soft training
 
     def coeffs(self, li):
         lg = self.logits[li]
         if self.hard:
             p = torch.nn.functional.one_hot(lg.argmax(-1), 16).float()
+        elif self.st:
+            soft = torch.softmax(lg / self.tau, -1)
+            p = torch.nn.functional.one_hot(lg.argmax(-1), 16).float() + soft - soft.detach()
         else:
-            p = torch.softmax(lg, -1)
+            p = torch.softmax(lg / self.tau, -1)
         return p @ self.G                                    # (K, o, 4)
 
     def forward(self, x):

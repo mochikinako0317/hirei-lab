@@ -208,3 +208,17 @@
   working finite-state rules here, even from a working continuous rule. The
   discrete-state route is recorded as a negative result; it cannot test whether a
   finite-state bias would favour the general rule.
+
+## 2026-12-13 — chapter 2: logic-gate rules (T-0008, pre-registration docs/LOGIC_PREREG.md)
+- `py/dlca.py`: 1D DiffLogic CA (16 relaxed two-input gates as c0 + c1·a + c2·b + c3·ab,
+  softmax over gates, fixed random wiring that uses every input, pass-through init 10,
+  no residual, per-step gradient checkpointing). `tests/test_rule110.py`: rules 30,
+  90, 110, 184 learned exactly by 2–3 of 4 seeds. `tests/test_verify_consistency.py`:
+  hard torch rollout and numpy lookup-table simulation agree on random circuits.
+- Run sync_k8 (k = 8 bits, widths 64-64-32, 8 seeds, 3,000 iterations, lr 0.05, AdamW,
+  clip 100): soft loss falls 0.9 → 0.06–0.32, but the hard (argmax) rules reach only
+  0.00–0.40 — the soft model relies on intermediate values. Large soft/hard gap.
+- Pure straight-through (forward = hard gates, gradient = softmax) from the
+  pass-through init: loss rises 1.0 → 2.0 in 150 iterations. Dropped.
+- Now: warm start from sync_k8, temperature annealed 1 → 0.03 over 2,000 iterations
+  (lr 0.02), so the soft model is pushed gradually to one-hot gates.
