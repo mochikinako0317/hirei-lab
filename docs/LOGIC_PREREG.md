@@ -62,3 +62,26 @@ memory available for fitting widths through k.
 - Long soft rollouts (4n–8n steps) may fail as in chapter 1.
 - For asynchronous rules exact correctness is random; they are tested over 20
   runs per size and reported as a rate.
+
+## Amendment 1 (2026-12-14, before any evolved rule was evaluated)
+
+Gradient training of the gate circuits failed in six variants (docs/NOTEBOOK.md,
+2026-12-13). With the user's agreement the optimiser is replaced by evolution of
+the circuits; everything else (state layout, scoring, outcome measures, H1–H4)
+stays as above.
+
+- Genome: Cartesian genetic programming (Miller 1999) — a feed-forward list of N
+  two-input gates (any of the 16 Boolean functions), each reading the 3k input bits
+  or any earlier gate; k − 1 output genes (bit 0 is forced to 0 in living cells).
+- Search: (1 + λ) evolution strategy, λ = 4, offspring replace the parent when
+  fitness is equal or better (neutral drift), mutation until at least one active
+  gene changes. Fitness = the chapter-1 objective, exact and deterministic:
+  mean cell accuracy at T, 1.5T, 2T (T = 2n) over every n in 12–48, plus, for the
+  cut condition, head and tail cuts keeping 60 % for every third n, checked at
+  tc + T(m), 1.5T(m), 2T(m).
+- "Trained" = fitness ≥ 0.95. Comparisons and thresholds of H1–H3 apply to the
+  trained rules. Only synchronous updates in this amendment.
+- Novelty caveat recorded in advance: evolving CA rules for the French flag has
+  been done (Rohlf & Bornholdt 2009; Kremser et al. 2024). What remains specific
+  here is the exact all-size test, repair, and the bit budget k as the
+  manipulated variable.

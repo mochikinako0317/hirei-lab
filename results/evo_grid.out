@@ -1,0 +1,8 @@
+usage: evo.py [-h] [--k K] [--nodes NODES] [--lam LAM] [--gens GENS]
+              [--seed SEED] [--cuts] [--hours HOURS]
+              name
+evo.py: error: unrecognized arguments: E_k6_nocut_s1 E_k6_nocut_s2 E_k6_nocut_s3 E_k6_cut_s0
+usage: evo.py [-h] [--k K] [--nodes NODES] [--lam LAM] [--gens GENS]
+              [--seed SEED] [--cuts] [--hours HOURS]
+              name
+evo.py: error: unrecognized arguments: E_k8_nocut_s1 E_k8_nocut_s2 E_k8_nocut_s3 E_k8_cut_s0

@@ -237,3 +237,12 @@
   12–50-step, fixed-size 2D tasks; the proportion task needs 100–200 recurrent steps
   of long-range signalling. Bottleneck = training finite-state rules by gradients
   over long horizons, the same wall as grids R/R2/S in chapter 1.
+
+## 2026-12-14 — chapter 2 switches to evolution (user agreed; prereg amendment 1)
+- `py/evo.py`: Cartesian GP circuits, (1 + 4) ES with neutral drift, exact fitness
+  = chapter-1 objective (12–48, T/1.5T/2T; with cuts: head/tail keep 60 % for every
+  third n). 18 ms per evaluation with cuts. `tests/test_evo_consistency.py`: the
+  evolution simulator and the lookup-table simulator agree.
+- Trial (k = 6, no cuts, 3,000 generations): fitness 0.51–0.61.
+- Grid launched: k ∈ {4, 5, 6, 8} × {no cuts, cuts} × 4 seeds, ≤ 2.5 h each, 6 in
+  parallel (CPU only, under guard.sh). `py/verify_evo.py` for exact tests.
