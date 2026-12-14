@@ -293,3 +293,18 @@
   None repairs.
 - Amendment 2: H2b — evolve with cuts starting from each exact rule (8 runs,
   snapshots every 50,000 generations), running.
+- **H2b** (evolve with cuts from each exact rule, 8 runs, ≤ 2.5 h, snapshots every
+  50,000 generations; `py/snaptrack_evo.py`): cut fitness rises from 0.80 to
+  0.88–0.97 (3 runs ≥ 0.95). **Scaling is kept in every snapshot of every run**
+  (within ±1 at all n = 12–300) — the opposite of chapter 1, where gradient
+  fine-tuning destroyed scaling within 100–200 iterations. But repair stays 0 of 12
+  strict tests in every snapshot. Space-time diagrams (results/evo_W_*.png): after a
+  tail cut a red front runs in from the new wall and the blue band shrinks a little;
+  final bands after cutting n = 48 to 32: blue 12, white 6, red 14 (target 11/11/10);
+  after cutting 192 to 128: blue ≈ 60, white ≈ 7, red ≈ 61 (target 43/42/43). The
+  added repair is a fixed-offset correction tuned to the training sizes, not a
+  re-proportioning. Prediction "no rule keeps both" holds; "scaling lost first" is
+  refuted for discrete rules.
+- Reading: in the discrete rules the scaling machinery (front speeds set by a few
+  gates) is not touched by mutations that add the cut response, so neutral drift
+  keeps it; in the continuous NCA every gradient step moves all of it.
