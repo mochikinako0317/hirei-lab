@@ -85,3 +85,12 @@ stays as above.
   been done (Rohlf & Bornholdt 2009; Kremser et al. 2024). What remains specific
   here is the exact all-size test, repair, and the bit budget k as the
   manipulated variable.
+
+## Amendment 2 (2026-12-15, before the runs below were evaluated)
+
+Grid results so far: no run with cuts reached fitness 0.95 (best 0.85), so H2 and
+H3 cannot be judged among trained rules. Added test **H2b** (analogue of chapter-1
+grid G): start evolution with cuts from each of the 4 exactly scaling rules (2 seeds
+each, ≤ 2.5 h). Prediction from chapter 1: scaling is lost before repair is gained,
+and no rule keeps both. Refuted if any descendant is all-size correct (12–1,000)
+and repairs in all 12 cut tests.

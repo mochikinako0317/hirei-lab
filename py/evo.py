@@ -193,6 +193,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cuts", action="store_true")
     ap.add_argument("--hours", type=float, default=6.0, help="wall-clock cap")
+    ap.add_argument("--snap", type=int, default=0, help="save the parent every SNAP generations")
+    ap.add_argument("--init", default="", help="start from results/evo_runs/INIT/best.json")
     ap.add_argument("--slow", action="store_true", help="numpy evaluator instead of numba")
     args = ap.parse_args()
     rng = random.Random(args.seed)
@@ -203,7 +205,11 @@ def main():
     else:
         from evo_fast import FastEvaluator
         ev = FastEvaluator(make_tasks(args.cuts), args.k)
-    parent = Genome(args.k, args.nodes, rng)
+    if args.init:
+        parent = Genome.from_json(json.loads((ROOT / "results" / "evo_runs" / args.init / "best.json").read_text()))
+        assert parent.k == args.k
+    else:
+        parent = Genome(args.k, args.nodes, rng)
     pf = ev.fitness(parent)
     log = open(out / "log.txt", "a")
     t0 = time.time()
@@ -216,6 +222,9 @@ def main():
                 best_c, best_f = c, f
         if best_f >= pf:
             parent, pf = best_c, best_f
+        if args.snap and (gen % args.snap == 0 or gen == 1):
+            (out / "snaps").mkdir(exist_ok=True)
+            (out / "snaps" / f"g{gen:08d}.json").write_text(json.dumps(dict(parent.to_json(), fitness=pf, gen=gen)))
         if gen % 5000 == 0 or gen == 1:
             line = f"{gen} {time.time() - t0:.0f}s fit {pf:.4f} active {len(parent.active())}"
             log.write(line + "\n")

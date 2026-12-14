@@ -1,0 +1,8 @@
+W_from_k5_nocut_s3_s10 --k 5 --seed 10 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k5_nocut_s3
+W_from_k5_nocut_s3_s11 --k 5 --seed 11 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k5_nocut_s3
+W_from_k6_nocut_s1_s10 --k 6 --seed 10 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k6_nocut_s1
+W_from_k6_nocut_s1_s11 --k 6 --seed 11 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k6_nocut_s1
+W_from_k8_nocut_s1_s10 --k 8 --seed 10 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k8_nocut_s1
+W_from_k8_nocut_s1_s11 --k 8 --seed 11 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k8_nocut_s1
+W_from_k8_nocut_s2_s10 --k 8 --seed 10 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k8_nocut_s2
+W_from_k8_nocut_s2_s11 --k 8 --seed 11 --gens 5000000 --hours 2.5 --snap 50000 --cuts --init E_k8_nocut_s2

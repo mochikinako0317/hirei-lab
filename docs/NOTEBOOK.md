@@ -266,3 +266,30 @@
   46 % of training sizes, within ±1 at 78 %, and at only 3 % of sizes up to 1,000.
   Discreteness alone does not prevent range fitting.
 - Other first-batch runs: k6 nocut s0 0.87, s2 0.93; k6 cut s0 0.68, s1 0.85.
+
+## 2026-12-15 — evolution grid (32 runs, ≤ 2.5 h each, numba)
+| k | no cuts: fitness (4 seeds) | exact at all sizes | cuts: fitness (4 seeds) |
+|---|---|---|---|
+| 4 | 0.78 0.84 0.92 0.92 | 0 | 0.59 0.66 0.81 0.70 |
+| 5 | 0.96 0.84 0.75 **1.00** | 1 (s3) | 0.70 0.80 0.79 0.66 |
+| 6 | 0.87 **1.00** 0.93 0.98 | 1 (s1) | 0.68 0.85 0.77 0.69 |
+| 8 | 0.64 **1.00** **1.00** 0.93 | 2 (s1, s2) | 0.72 0.66 0.67 0.73 |
+- All 4 rules with fitness 1.000 are exact at 4n and 8n for every n = 12–1,000 and
+  within ±1 at 30 sizes up to 10,000 (19–23 active gates). The 2 other "trained"
+  rules (k5 s0 0.962, k6 s3 0.980) are range-fitted: k5 s0 is within ±1 at no size,
+  k6 s3 at 3 % of sizes up to 1,000.
+- **H1** (pre-registered threshold: ≥ 90 % of trained rules all-size correct
+  supports, < 75 % refutes): 4 of 6 = 67 % → **refuted**. Comparable to the
+  continuous NCA (6 of 8 = 75 %). Observation not pre-registered: every rule that
+  was *perfect* on 12–48 was perfect everywhere (4/4); the near-perfect ones were
+  range-fitted.
+- **H2/H3**: no cut-trained run reached 0.95 (best 0.85; 0/16), so they cannot be
+  judged among trained rules. The best cut runs are within ±1 at ≤ 11 % of training
+  sizes and repair in 0 of 12 tests.
+- **H4** (space-time diagrams, results/evo_E_k*_nocut_s*.png): all four exact rules
+  use colliding fronts from both walls whose speed ratio puts the meeting point at
+  n/3, then a second signal fixes 2n/3; patterns finish at ≈ 1.2–1.6n steps. Same
+  family as the continuous signal rules and as Rohlf & Bornholdt's quasi-particles.
+  None repairs.
+- Amendment 2: H2b — evolve with cuts starting from each exact rule (8 runs,
+  snapshots every 50,000 generations), running.
