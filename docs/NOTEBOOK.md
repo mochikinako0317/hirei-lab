@@ -256,3 +256,13 @@
   identical fitness to the numpy evaluator on 60 random genomes, 1–2 ms per
   evaluation (10–25× faster). Grid restarted with it (≤ 2.5 h, up to 5 M
   generations per run); slow runs kept in results/evo_runs_slow/.
+- **First exact rule.** E_k6_nocut_s1 (k = 6, no cuts, fitness 1.000 at generation
+  2.29 M, 22 active gates): exact at 4n and 8n for every n = 12–1,000 and within ±1
+  cell at all 30 log-spaced sizes 1,000–10,000. Mechanism (space-time diagram,
+  results/evo_E_k6_nocut_s1.png): a front from the left wall at speed ≈ 1/4 and a
+  front from the right wall at speed ≈ 1/2 meet at n·(1/4)/(1/4 + 1/2) = n/3; a signal
+  from the meeting point then fixes 2n/3. No repair (0 of 12 cut tests).
+- E_k6_nocut_s3 (fitness 0.980) is a range-fitted rule even with 6 bits: exact at
+  46 % of training sizes, within ±1 at 78 %, and at only 3 % of sizes up to 1,000.
+  Discreteness alone does not prevent range fitting.
+- Other first-batch runs: k6 nocut s0 0.87, s2 0.93; k6 cut s0 0.68, s1 0.85.

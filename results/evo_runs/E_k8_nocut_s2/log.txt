@@ -1,0 +1,16 @@
+1 0s fit 0.0000 active 9
+5000 16s fit 0.6669 active 10
+10000 31s fit 0.7057 active 17
+15000 44s fit 0.7057 active 17
+20000 65s fit 0.7057 active 25
+25000 84s fit 0.8850 active 21
+30000 112s fit 0.9338 active 33
+35000 138s fit 0.9866 active 25
+40000 163s fit 1.0000 active 32
+45000 190s fit 1.0000 active 18
+50000 213s fit 1.0000 active 35
+55000 239s fit 1.0000 active 33
+60000 266s fit 1.0000 active 30
+65000 289s fit 1.0000 active 22
+70000 310s fit 1.0000 active 20
+75000 331s fit 1.0000 active 27

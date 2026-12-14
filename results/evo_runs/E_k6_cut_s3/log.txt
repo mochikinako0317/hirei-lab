@@ -1,0 +1,5 @@
+1 0s fit 0.0489 active 24
+5000 60s fit 0.5499 active 27
+10000 126s fit 0.5655 active 31
+15000 202s fit 0.5974 active 33
+20000 279s fit 0.5999 active 31
