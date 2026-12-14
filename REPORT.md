@@ -171,3 +171,49 @@ separation of why a scale-and-repair rule, which exists, is not learned —
 the objective is indifferent inside any range the network can fit, and
 optimisation stalls when it is not. Kremser et al. 2024 could only be compared
 from its abstract and reviews.
+
+## 10. Chapter 2 — finite-state rules as logic circuits (2026-12-13 to 15)
+
+Pre-registration: `docs/LOGIC_PREREG.md` (hypotheses H1–H4, amendments 1–2).
+Portfolio theme T-0008.
+
+**Question.** Chapter 1 left open whether a *finite-state* rule — the class of the
+hand-made rule that does both — would be found more easily, because it cannot fit
+widths with fine-grained continuous counters. Rules here are circuits of two-input
+logic gates over k bits per cell (bit 0 = wall, bits 1–3 = one-hot colour), so every
+learned rule is an exact finite-state CA and can be tested exactly at every size.
+
+**Gradient training failed.** A 1D version of DiffLogic CA (Miotti et al. 2025;
+`py/dlca.py`) learned in its soft relaxation (soft loss 0.06–0.32) but the hard
+rules reached at most 0.40: near-tied gates let the soft model use intermediate
+values. Temperature annealing, a penalty on non-binary states, and Gumbel
+straight-through (Yousefi et al. 2025) with per-model gradient normalisation all
+failed over the 100–200 recurrent steps this task needs (6 variants; NOTEBOOK
+2026-12-13). Same wall as the rounding grids R/R2/S of chapter 1.
+
+**Evolution instead** (amendment 1): Cartesian genetic programming, (1 + 4) ES with
+neutral drift, the chapter-1 objective computed exactly (numba bit-plane simulator
+`py/evo_fast.py`, identical to the reference simulator). 32 runs: k ∈ {4, 5, 6, 8}
+× {no cuts, cuts} × 4 seeds, ≤ 2.5 h each (0.4–2.3 M generations).
+
+| result | numbers |
+|---|---|
+| exact rules (no cuts) | 4 of 16 runs reach fitness 1.000 (k = 5, 6, 8, 8; 19–23 gates). Each is exact at 4n and 8n for **every** n = 12–1,000 and within ±1 cell at 30 sizes up to 10,000 (`py/verify_evo.py`) |
+| mechanism (H4) | all four: fronts from both walls whose speed ratio puts the collision at n/3, then a second signal fixes 2n/3; done in ≈ 1.2–1.6n steps |
+| H1 (≥ 90 % of trained rules all-size correct) | 4 of 6 trained = 67 % → **refuted** (continuous NCA: 6 of 8). The two near-perfect rules (0.96, 0.98) are range-fitted; every rule perfect on 12–48 was perfect everywhere (4/4, not pre-registered) |
+| cuts from scratch (H2, H3) | 0 of 16 runs reach 0.95 (best 0.85) — not testable among trained rules |
+| cuts starting from the 4 exact rules (H2b, 8 runs) | fitness 0.80 → 0.88–0.97; **scaling kept in every snapshot** (unlike chapter 1); repair 0 of 12 strict tests — the added response is a fixed-offset correction (cut 192 → 128: blue ≈ 60, white ≈ 7, red ≈ 61 vs 43/42/43) |
+
+**Reading.** Discreteness changes one thing and not another. It makes scaling
+*robust*: mutations that add a cut response leave the few gates that set the front
+speeds alone, so scaling survives neutral drift, where gradient steps destroyed it.
+It does not make the general scale-and-repair rule easier to find: evolution again
+settles on a correction tuned to the training sizes, which is what the objective
+cannot distinguish from real re-proportioning inside the training range (§6, point 2).
+
+**Limits.** Search budget (≤ 2.5 h per run) and 4 seeds per cell; synchronous only;
+the all-size claim is exhaustive to 1,000 and sampled to 10,000, not proved; the
+genome encoding (CGP, up to 80 gates) may bias which rules are reachable. Evolving
+French-flag CAs is not new (Rohlf & Bornholdt 2009; Kremser et al. 2024); new here
+are the exact all-size test, the repair test, and the comparison with gradient
+training.
