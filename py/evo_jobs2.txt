@@ -1,0 +1,26 @@
+E_k6_nocut_s0 --k 6 --seed 0 --gens 200000 --hours 2.5
+E_k6_nocut_s1 --k 6 --seed 1 --gens 200000 --hours 2.5
+E_k6_nocut_s2 --k 6 --seed 2 --gens 200000 --hours 2.5
+E_k6_nocut_s3 --k 6 --seed 3 --gens 200000 --hours 2.5
+E_k6_cut_s0 --k 6 --seed 0 --gens 200000 --hours 2.5 --cuts
+E_k8_nocut_s0 --k 8 --seed 0 --gens 200000 --hours 2.5
+E_k8_nocut_s1 --k 8 --seed 1 --gens 200000 --hours 2.5
+E_k8_nocut_s2 --k 8 --seed 2 --gens 200000 --hours 2.5
+E_k8_nocut_s3 --k 8 --seed 3 --gens 200000 --hours 2.5
+E_k8_cut_s0 --k 8 --seed 0 --gens 200000 --hours 2.5 --cuts
+E_k5_nocut_s0 --k 5 --seed 0 --gens 200000 --hours 2.5
+E_k5_nocut_s1 --k 5 --seed 1 --gens 200000 --hours 2.5
+E_k5_nocut_s2 --k 5 --seed 2 --gens 200000 --hours 2.5
+E_k5_nocut_s3 --k 5 --seed 3 --gens 200000 --hours 2.5
+E_k5_cut_s0 --k 5 --seed 0 --gens 200000 --hours 2.5 --cuts
+E_k5_cut_s1 --k 5 --seed 1 --gens 200000 --hours 2.5 --cuts
+E_k5_cut_s2 --k 5 --seed 2 --gens 200000 --hours 2.5 --cuts
+E_k5_cut_s3 --k 5 --seed 3 --gens 200000 --hours 2.5 --cuts
+E_k4_nocut_s0 --k 4 --seed 0 --gens 200000 --hours 2.5
+E_k4_nocut_s1 --k 4 --seed 1 --gens 200000 --hours 2.5
+E_k4_nocut_s2 --k 4 --seed 2 --gens 200000 --hours 2.5
+E_k4_nocut_s3 --k 4 --seed 3 --gens 200000 --hours 2.5
+E_k4_cut_s0 --k 4 --seed 0 --gens 200000 --hours 2.5 --cuts
+E_k4_cut_s1 --k 4 --seed 1 --gens 200000 --hours 2.5 --cuts
+E_k4_cut_s2 --k 4 --seed 2 --gens 200000 --hours 2.5 --cuts
+E_k4_cut_s3 --k 4 --seed 3 --gens 200000 --hours 2.5 --cuts

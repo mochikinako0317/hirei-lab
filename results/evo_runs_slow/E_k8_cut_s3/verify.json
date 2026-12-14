@@ -1,0 +1,27 @@
+{
+ "train_within1": 0.0,
+ "train_exact": 0.0,
+ "frac_sizes_within1": 0.0,
+ "all_sizes_within1": false,
+ "first_fail": 12,
+ "frac_sizes_exact": 0.0,
+ "repair": {
+  "48_0.50_tail": false,
+  "48_0.50_head": false,
+  "48_0.67_tail": false,
+  "48_0.67_head": false,
+  "96_0.50_tail": false,
+  "96_0.50_head": false,
+  "96_0.67_tail": false,
+  "96_0.67_head": false,
+  "192_0.50_tail": false,
+  "192_0.50_head": false,
+  "192_0.67_tail": false,
+  "192_0.67_head": false
+ },
+ "repair_frac": 0.0,
+ "repair_all": false,
+ "fitness": 0.7155572042927701,
+ "gen": 43842,
+ "active": 30
+}

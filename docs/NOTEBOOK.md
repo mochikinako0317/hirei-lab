@@ -246,3 +246,13 @@
 - Trial (k = 6, no cuts, 3,000 generations): fitness 0.51–0.61.
 - Grid launched: k ∈ {4, 5, 6, 8} × {no cuts, cuts} × 4 seeds, ≤ 2.5 h each, 6 in
   parallel (CPU only, under guard.sh). `py/verify_evo.py` for exact tests.
+- First slow runs (k = 6, 8 with cuts, 3 seeds each, ~45,000 generations in 2.5 h):
+  fitness 0.59–0.84, none trained. Best (E_k6_cut_s1, 0.84): the blue band is set by
+  a front and is exactly n/3 even at n = 192 (scaling part), red is a flickering
+  fixed-width strip at the right wall; after a cut red regrows, blue does not move.
+  Exact test: within ±1 cell at only 4 of 37 training sizes. (`py/plot_evo.py`.)
+- A job-file bug (trailing spaces merged xargs lines) had started only 6 of 32 runs.
+- `py/evo_fast.py`: numba bit-plane evaluator (one uint64 per tissue and bit),
+  identical fitness to the numpy evaluator on 60 random genomes, 1–2 ms per
+  evaluation (10–25× faster). Grid restarted with it (≤ 2.5 h, up to 5 M
+  generations per run); slow runs kept in results/evo_runs_slow/.

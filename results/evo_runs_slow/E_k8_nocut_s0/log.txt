@@ -1,0 +1,8 @@
+1 0s fit 0.3337 active 9
+250 18s fit 0.4320 active 18
+500 37s fit 0.5238 active 23
+750 57s fit 0.5238 active 23
+1000 78s fit 0.5238 active 16
+1250 100s fit 0.5238 active 17
+1500 120s fit 0.5238 active 17
+1750 140s fit 0.5282 active 14

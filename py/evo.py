@@ -193,11 +193,16 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cuts", action="store_true")
     ap.add_argument("--hours", type=float, default=6.0, help="wall-clock cap")
+    ap.add_argument("--slow", action="store_true", help="numpy evaluator instead of numba")
     args = ap.parse_args()
     rng = random.Random(args.seed)
     out = ROOT / "results" / "evo_runs" / args.name
     out.mkdir(parents=True, exist_ok=True)
-    ev = Evaluator(make_tasks(args.cuts), args.k)
+    if args.slow:
+        ev = Evaluator(make_tasks(args.cuts), args.k)
+    else:
+        from evo_fast import FastEvaluator
+        ev = FastEvaluator(make_tasks(args.cuts), args.k)
     parent = Genome(args.k, args.nodes, rng)
     pf = ev.fitness(parent)
     log = open(out / "log.txt", "a")
@@ -211,7 +216,7 @@ def main():
                 best_c, best_f = c, f
         if best_f >= pf:
             parent, pf = best_c, best_f
-        if gen % 250 == 0 or gen == 1:
+        if gen % 5000 == 0 or gen == 1:
             line = f"{gen} {time.time() - t0:.0f}s fit {pf:.4f} active {len(parent.active())}"
             log.write(line + "\n")
             log.flush()

@@ -29,3 +29,18 @@ ev = Evaluator(make_tasks(True), 6)
 g = Genome(6, 80, random.Random(1))
 t = time.time(); [ev.fitness(g.mutate(random.Random(i))) for i in range(10)]
 print("ms per eval (cuts, k=6):", round((time.time() - t) * 100, 1), "rows", ev.R, "steps", ev.T)
+
+# numba evaluator == numpy evaluator
+from evo_fast import FastEvaluator
+for cuts in (False, True):
+    rows = make_tasks(cuts)
+    e1, e2 = Evaluator(rows, 6), FastEvaluator(rows, 6)
+    diffs = []
+    for s in range(30):
+        g = Genome(6, 80, random.Random(100 + s))
+        for _ in range(s * 20):
+            g = g.mutate(random.Random(s))
+        diffs.append(abs(e1.fitness(g) - e2.fitness(g)))
+    print("cuts", cuts, "max |diff|", max(diffs))
+    t = time.time(); [e2.fitness(Genome(6, 80, random.Random(i))) for i in range(200)]
+    print("fast ms per eval:", round((time.time() - t) * 5, 2))
